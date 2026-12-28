@@ -74,7 +74,8 @@ static struct attribute *qc71_laptop_batt_attrs[] = {
 };
 ATTRIBUTE_GROUPS(qc71_laptop_batt);
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0)
+/* changed in 6.2, backported to 6.1.191 */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 191)
 static int qc71_laptop_batt_add(struct power_supply *battery, struct acpi_battery_hook *hook)
 #else
 static int qc71_laptop_batt_add(struct power_supply *battery)
@@ -86,7 +87,7 @@ static int qc71_laptop_batt_add(struct power_supply *battery)
 	return device_add_groups(&battery->dev, qc71_laptop_batt_groups);
 }
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 191)
 static int qc71_laptop_batt_remove(struct power_supply *battery, struct acpi_battery_hook *hook)
 #else
 static int qc71_laptop_batt_remove(struct power_supply *battery)
